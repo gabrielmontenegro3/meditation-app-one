@@ -14,7 +14,7 @@ function App() {
   const [timeRemainingMs, setTimeRemainingMs] = useState(0)
   const [round, setRound] = useState(0)
   const [progress, setProgress] = useState(0)
-  const intervalRef = useRef<NodeJS.Timeout | null>(null)
+  const intervalRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const timerRef = useRef<number | null>(null)
   const startTimeRef = useRef<number | null>(null)
   const lastMovementRef = useRef<MovementType | null>(null)
@@ -64,7 +64,7 @@ function App() {
       // Lógica de balanceamento respiratório
       if (lastType === null) {
         // Primeiro movimento - começa com inspirar ou expirar, não segurar
-        const firstOptions = ['inspirar', 'expirar']
+        const firstOptions: MovementType[] = ['inspirar', 'expirar']
         selectedType = firstOptions[Math.floor(Math.random() * firstOptions.length)]
         duration = Math.floor(Math.random() * 2) + 3 // 3-4 segundos para começar suave
       } else {
